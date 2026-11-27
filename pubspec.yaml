@@ -1,0 +1,23 @@
+name: smart_pdf_export_kit
+description: >-
+  Bangla-safe pure-Dart PDF generator for Flutter — ledger/expense tables,
+  thermal/A4 receipts, and multi-page scanned documents with Material 3 EN/Bangla UI.
+version: 0.1.0
+repository: https://github.com/Keshab1997/smart_pdf_export_kit
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+  flutter: '>=3.22.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  pdf: ^3.11.1
+
+dev_dependencies:
+  flutter_lints: ^5.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
