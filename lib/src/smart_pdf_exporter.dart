@@ -52,21 +52,21 @@ class SmartPdfExporter {
         build: (pw.Context _) => <pw.Widget>[
           pw.Text(
             fontPack.guard(spec.title),
-            style: pw.TextStyle(
+            style: const pw.TextStyle(
               fontSize: 20,
               fontWeight: pw.FontWeight.bold,
               color: PdfColors.indigo900,
             ),
           ),
           if (spec.subtitle != null) ...<pw.Widget>[
-            const pw.SizedBox(height: 4),
+            pw.SizedBox(height: 4),
             pw.Text(
               fontPack.guard(spec.subtitle!),
               style: const pw.TextStyle(fontSize: 11, color: PdfColors.grey700),
             ),
           ],
           if (spec.generatedAtText != null) ...<pw.Widget>[
-            const pw.SizedBox(height: 2),
+            pw.SizedBox(height: 2),
             pw.Text(
               fontPack.guard(spec.generatedAtText!),
               style: const pw.TextStyle(
@@ -75,7 +75,7 @@ class SmartPdfExporter {
               ),
             ),
           ],
-          const pw.SizedBox(height: 14),
+          pw.SizedBox(height: 14),
           if (spec.summaryMetrics.isNotEmpty) ...<pw.Widget>[
             pw.Wrap(
               spacing: 10,
@@ -100,10 +100,10 @@ class SmartPdfExporter {
                           color: PdfColors.grey700,
                         ),
                       ),
-                      const pw.SizedBox(height: 2),
+                      pw.SizedBox(height: 2),
                       pw.Text(
                         fontPack.guard(m.value),
-                        style: pw.TextStyle(
+                        style: const pw.TextStyle(
                           fontSize: 13,
                           fontWeight: pw.FontWeight.bold,
                         ),
@@ -113,12 +113,12 @@ class SmartPdfExporter {
                 );
               }).toList(),
             ),
-            const pw.SizedBox(height: 16),
+            pw.SizedBox(height: 16),
           ],
           pw.TableHelper.fromTextArray(
             headers: safeHeaders,
             data: safeRows,
-            headerStyle: pw.TextStyle(
+            headerStyle: const pw.TextStyle(
               fontWeight: pw.FontWeight.bold,
               color: PdfColors.white,
               fontSize: 10,
@@ -155,9 +155,12 @@ class SmartPdfExporter {
           children: <pw.Widget>[
             pw.Text(
               fontPack.guard(spec.storeOrAppName),
-              style: pw.TextStyle(fontSize: 20, fontWeight: pw.FontWeight.bold),
+              style: const pw.TextStyle(
+                fontSize: 20,
+                fontWeight: pw.FontWeight.bold,
+              ),
             ),
-            const pw.SizedBox(height: 4),
+            pw.SizedBox(height: 4),
             pw.Text(
               fontPack.guard(
                 'Receipt #${spec.receiptNumber} • ${spec.dateText}',
@@ -165,13 +168,13 @@ class SmartPdfExporter {
               style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
             ),
             if (spec.customerName != null) ...<pw.Widget>[
-              const pw.SizedBox(height: 4),
+              pw.SizedBox(height: 4),
               pw.Text(
                 fontPack.guard('Customer: ${spec.customerName}'),
                 style: const pw.TextStyle(fontSize: 10.5),
               ),
             ],
-            const pw.SizedBox(height: 16),
+            pw.SizedBox(height: 16),
             pw.TableHelper.fromTextArray(
               headers: const <String>['Item', 'Qty', 'Amount'],
               data: spec.items
@@ -183,26 +186,26 @@ class SmartPdfExporter {
                     ],
                   )
                   .toList(),
-              headerStyle: pw.TextStyle(fontWeight: pw.FontWeight.bold),
+              headerStyle: const pw.TextStyle(fontWeight: pw.FontWeight.bold),
               headerDecoration: const pw.BoxDecoration(
                 color: PdfColors.grey200,
               ),
             ),
-            const pw.SizedBox(height: 14),
+            pw.SizedBox(height: 14),
             pw.Divider(),
             pw.Row(
               mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
               children: <pw.Widget>[
                 pw.Text(
                   fontPack.guard(spec.totalLabel),
-                  style: pw.TextStyle(
+                  style: const pw.TextStyle(
                     fontSize: 13,
                     fontWeight: pw.FontWeight.bold,
                   ),
                 ),
                 pw.Text(
                   fontPack.guard(spec.totalValue),
-                  style: pw.TextStyle(
+                  style: const pw.TextStyle(
                     fontSize: 14,
                     fontWeight: pw.FontWeight.bold,
                   ),
@@ -210,7 +213,7 @@ class SmartPdfExporter {
               ],
             ),
             if (spec.footerNote != null) ...<pw.Widget>[
-              const pw.SizedBox(height: 20),
+              pw.SizedBox(height: 20),
               pw.Text(
                 fontPack.guard(spec.footerNote!),
                 style: const pw.TextStyle(
@@ -251,7 +254,7 @@ class SmartPdfExporter {
                   color: PdfColors.grey700,
                 ),
               ),
-              const pw.SizedBox(height: 8),
+              pw.SizedBox(height: 8),
               pw.Expanded(
                 child: pw.Center(
                   child: pw.Image(image, fit: pw.BoxFit.contain),
@@ -271,9 +274,12 @@ class SmartPdfExporter {
           build: (pw.Context _) => <pw.Widget>[
             pw.Text(
               fontPack.guard('${spec.title} - Extracted Notes'),
-              style: pw.TextStyle(fontSize: 16, fontWeight: pw.FontWeight.bold),
+              style: const pw.TextStyle(
+                fontSize: 16,
+                fontWeight: pw.FontWeight.bold,
+              ),
             ),
-            const pw.SizedBox(height: 10),
+            pw.SizedBox(height: 10),
             pw.Text(
               fontPack.guard(spec.ocrSummaryText!),
               style: const pw.TextStyle(fontSize: 10.5),
